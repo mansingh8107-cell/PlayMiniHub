@@ -1081,6 +1081,10 @@ button {
   background: linear-gradient(135deg, rgba(0, 240, 255, 0.5) 0%, rgba(168, 85, 247, 0.5) 100%);
   box-shadow: 0 0 30px rgba(0, 240, 255, 0.35);
   transition: all var(--transition-normal);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  justify-content: center;
 }
 
 #snakeCanvas {
@@ -1089,7 +1093,9 @@ button {
   border: 2px solid var(--accent-cyan);
   box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.95);
   display: block;
+  width: 100%;
   max-width: 100%;
+  height: auto;
   aspect-ratio: 1 / 1;
 }
 
@@ -1824,28 +1830,483 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Responsive Breakpoints & Reduced Motion
+   Comprehensive Mobile & Tablet Responsive Design System
    -------------------------------------------------------------------------- */
+
+/* Tablet & Mobile (< 768px) */
 @media (max-width: 768px) {
+  /* Layout & Navigation */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
   .nav-menu {
     display: none;
   }
-  
+
   .btn-hamburger {
     display: flex;
   }
-  
+
+  /* Hero Section */
   .hero-section {
-    padding: 3rem 0 2rem;
+    padding: 2.75rem 0 1.75rem;
   }
-  
+
+  .hero-title {
+    font-size: clamp(1.85rem, 6.5vw, 2.75rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .hero-desc {
+    font-size: 0.98rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  /* Game Catalog Grid */
   .games-grid {
     grid-template-columns: 1fr;
+    gap: 1.15rem;
   }
-  
+
+  /* Game Layout & Sidebar */
+  .game-layout {
+    gap: 1.25rem;
+    padding: 0.75rem 0 2rem;
+  }
+
+  .breadcrumbs {
+    font-size: 0.8rem;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+  }
+
+  /* Game Stage & Stage Header */
+  .game-stage {
+    border-radius: var(--radius-lg);
+  }
+
+  .game-stage-header {
+    padding: 0.85rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .game-stage-title-wrap {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .game-stage-title {
+    font-size: 1.2rem;
+  }
+
+  /* Scoreboard: fluid grid so multiple scoreboxes never overflow */
+  .game-scoreboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .score-box {
+    min-width: 0;
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .score-box .label {
+    font-size: 0.62rem;
+  }
+
+  .score-box .value {
+    font-size: 1.05rem;
+  }
+
+  /* Game Viewport Container */
+  .game-viewport {
+    min-height: auto;
+    padding: 1.25rem 0.75rem;
+  }
+
+  /* 1. Snake Arena */
+  .snake-viewport {
+    padding: 1rem 0.5rem;
+  }
+
+  .snake-canvas-wrapper {
+    width: 100%;
+    max-width: 360px;
+    padding: 3px;
+  }
+
+  #snakeCanvas {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* 2. Tic Tac Toe */
+  .ttt-mode-bar {
+    padding: 0.6rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .ttt-mode-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.8rem;
+    min-width: 130px;
+  }
+
+  .ttt-board {
+    max-width: 320px;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .ttt-cell {
+    border-radius: var(--radius-md);
+    font-size: clamp(2.2rem, 12vw, 3.2rem);
+  }
+
+  /* 3. 2048 Board */
+  .game-2048-board {
+    max-width: 350px;
+    padding: 10px;
+    gap: 8px;
+    border-radius: var(--radius-md);
+  }
+
+  .tile {
+    font-size: clamp(1rem, 6.5vw, 1.8rem);
+    border-radius: var(--radius-sm);
+  }
+
+  .tile-128, .tile-256, .tile-512 {
+    font-size: clamp(0.9rem, 5vw, 1.4rem);
+  }
+
+  .tile-1024, .tile-2048 {
+    font-size: clamp(0.75rem, 4vw, 1.15rem);
+  }
+
+  /* 4. Memory Grid */
+  .memory-grid {
+    max-width: 360px;
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .memory-grid.mode-16 {
+    gap: 6px;
+  }
+
+  .memory-grid.mode-24 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 5px;
+  }
+
+  .card-front, .card-back {
+    font-size: clamp(1.2rem, 5vw, 1.75rem);
+    border-radius: var(--radius-sm);
+  }
+
+  /* 5. RPS Arena */
+  .rps-stage {
+    padding: 0.75rem 0.5rem;
+    gap: 1rem;
+  }
+
+  .rps-duel-display {
+    padding: 1rem 0.5rem;
+  }
+
+  .duel-icon-circle {
+    width: 68px;
+    height: 68px;
+    font-size: 2.1rem;
+  }
+
+  .duel-vs {
+    font-size: 1.15rem;
+  }
+
+  .rps-round-banner {
+    font-size: 0.92rem;
+    padding: 0.45rem 0.85rem;
+    min-height: 40px;
+    text-align: center;
+  }
+
+  .rps-choices {
+    gap: 0.5rem;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .rps-btn {
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 0;
+    padding: 0.75rem 0.25rem;
+    gap: 0.35rem;
+  }
+
+  .rps-btn .emoji {
+    font-size: 1.85rem;
+  }
+
+  .rps-btn .label {
+    font-size: 0.82rem;
+  }
+
+  .rps-btn .shortcut {
+    display: none;
+  }
+
+  /* In-Game Toolbar */
+  .game-toolbar {
+    padding: 0.75rem 0.85rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .game-toolbar .toolbar-group {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .game-toolbar .toolbar-group .btn {
+    font-size: 0.82rem;
+    padding: 0.42rem 0.75rem;
+  }
+
+  .game-toolbar .toolbar-group select.form-input {
+    font-size: 0.82rem;
+    padding: 0.38rem 0.55rem;
+    max-width: 180px;
+  }
+
+  /* Mobile On-Screen D-Pad */
+  .mobile-dpad-container {
+    padding: 1rem 0.5rem;
+  }
+
+  .dpad {
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(3, 52px);
+    gap: 6px;
+  }
+
+  .dpad-btn {
+    font-size: 1.15rem;
+  }
+
+  /* Ad Slots */
+  .ad-slot-container.ad-leaderboard {
+    min-height: 60px;
+    padding: 0.5rem;
+  }
+
+  .ad-slot-container.ad-infeed {
+    min-height: 60px;
+    margin: 1.5rem 0;
+  }
+
+  .ad-placeholder-content {
+    font-size: 0.72rem;
+  }
+
+  /* Footer */
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+    gap: 0.75rem;
+  }
+}
+
+/* Small Phones (< 480px) */
+@media (max-width: 480px) {
+  :root {
+    --nav-height: 60px;
+  }
+
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .site-header .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .brand-link {
+    font-size: 1.15rem;
+    gap: 0.5rem;
+  }
+
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+  }
+
+  .btn-icon, .btn-hamburger {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero-section {
+    padding: 2rem 0 1.25rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.6rem, 7.5vw, 2.1rem);
+  }
+
+  .catalog-controls {
+    margin: 1.25rem 0;
+    gap: 0.85rem;
+  }
+
+  .search-input {
+    padding: 0.75rem 0.85rem 0.75rem 2.4rem;
+    font-size: 0.88rem;
+  }
+
+  .search-icon {
+    left: 0.75rem;
+  }
+
+  .filter-pills {
+    gap: 0.35rem;
+  }
+
+  .pill-btn {
+    padding: 0.38rem 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .card-thumbnail {
+    height: 135px;
+  }
+
+  .card-thumbnail svg.card-svg-art {
+    width: 60px;
+    height: 60px;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .snake-canvas-wrapper {
+    max-width: 320px;
+  }
+
+  .ttt-board {
+    max-width: 295px;
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .game-2048-board {
+    max-width: 310px;
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .memory-grid {
+    max-width: 320px;
+  }
+
+  .duel-icon-circle {
+    width: 60px;
+    height: 60px;
+    font-size: 1.85rem;
+  }
+
+  .dpad {
+    grid-template-columns: repeat(3, 46px);
+    grid-template-rows: repeat(3, 46px);
+  }
+
+  .prose-section {
+    padding: 1.25rem;
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+  }
+}
+
+/* Extra Small Phones (< 360px) */
+@media (max-width: 360px) {
+  .site-header .brand-text {
+    font-size: 1.02rem;
+  }
+
+  .snake-canvas-wrapper {
+    max-width: 280px;
+  }
+
+  .ttt-board {
+    max-width: 270px;
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .game-2048-board {
+    max-width: 275px;
+    padding: 6px;
+    gap: 5px;
+  }
+
+  .memory-grid {
+    max-width: 280px;
+  }
+
+  .dpad {
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(3, 42px);
+  }
+
+  .duel-icon-circle {
+    width: 52px;
+    height: 52px;
+    font-size: 1.6rem;
   }
 }
 
