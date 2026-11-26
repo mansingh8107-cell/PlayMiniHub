@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe vs AI — Unbeatable Minimax Strategy Game | PlayMiniHub</title>
+  <meta name="description" content="Play Tic Tac Toe online against an intelligent AI on PlayMiniHub. Choose between Easy, Medium, and Unbeatable Minimax difficulty levels. Track your wins and streaks.">
+  <meta name="keywords" content="tic tac toe ai, play tic tac toe online, unbeatable minimax tic tac toe, free board game, classic strategy mini game">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playminihub.netlify.app/games/tictactoe.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="game">
+  <meta property="og:url" content="https://playminihub.netlify.app/games/tictactoe.html">
+  <meta property="og:title" content="Tic Tac Toe vs AI — Unbeatable Minimax Strategy Game | PlayMiniHub">
+  <meta property="og:description" content="Challenge your tactical mind against our adaptive Minimax algorithm. Zero downloads, free browser play.">
+  <meta property="og:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tic Tac Toe vs AI — Unbeatable Minimax Strategy Game">
+  <meta name="twitter:description" content="Can you outsmart an unbeatable Minimax AI? Play Tic Tac Toe free in your browser.">
+  <meta name="twitter:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Tic Tac Toe vs AI",
+    "url": "https://playminihub.netlify.app/games/tictactoe.html",
+    "description": "Interactive 3x3 Tic Tac Toe game with three AI difficulty settings including an optimal Minimax decision algorithm.",
+    "genre": ["Strategy", "Puzzle", "Board Game"],
+    "gamePlatform": ["Web Browser", "Desktop", "Mobile"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "playMode": "SinglePlayer",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGradTTT" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="50%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+          <path d="M16 22 C13 22 10 26 10 32 C10 41 15 48 22 48 C25 48 27 45 30 42 L34 42 C37 45 39 48 42 48 C49 48 54 41 54 32 C54 26 51 22 48 22 C42 22 38 25 32 25 C26 25 22 22 16 22 Z" fill="#131a2a" stroke="url(#navGradTTT)" stroke-width="2.5"/>
+          <path d="M21 28 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" fill="#00f0ff"/>
+          <circle cx="43" cy="30" r="2.2" fill="#a855f7"/>
+          <circle cx="47" cy="34" r="2.2" fill="#22c55e"/>
+          <circle cx="39" cy="34" r="2.2" fill="#00f0ff"/>
+          <circle cx="43" cy="38" r="2.2" fill="#ec4899"/>
+        </svg>
+        <span class="brand-text">Play<span>MiniHub</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#catalogSection" class="nav-link active">Games</a></li>
+          <li><a href="../pages/about.html" class="nav-link">About</a></li>
+          <li><a href="../pages/contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon sound-toggle-btn" aria-label="Toggle Sound Effects" title="Mute/Unmute Audio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button class="btn-hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="snake.html" class="nav-link">🐍 Snake Retro</a></li>
+      <li><a href="tictactoe.html" class="nav-link active">⭕ Tic Tac Toe AI</a></li>
+      <li><a href="2048.html" class="nav-link">🔢 2048 Classic</a></li>
+      <li><a href="memory.html" class="nav-link">🃏 Memory Match</a></li>
+      <li><a href="rock-paper-scissors.html" class="nav-link">✊ Rock Paper Scissors</a></li>
+      <li><a href="../pages/about.html" class="nav-link">About Us</a></li>
+      <li><a href="../pages/contact.html" class="nav-link">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <main class="container">
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="separator">/</span>
+      <a href="../index.html#catalogSection">Strategy</a>
+      <span class="separator">/</span>
+      <span class="current" aria-current="page">Tic Tac Toe AI</span>
+    </nav>
+
+    <div class="game-layout">
+      <!-- Main Column -->
+      <div class="game-main-panel">
+        <section class="game-stage" aria-label="Tic Tac Toe Console">
+          <header class="game-stage-header">
+            <div class="game-stage-title-wrap">
+              <h1 class="game-stage-title" id="tttGameTitle">Tic Tac Toe</h1>
+              <span class="badge badge-featured" id="tttModeBadge">vs CPU</span>
+            </div>
+
+            <!-- Scoreboard -->
+            <div class="game-scoreboard">
+              <div class="score-box">
+                <span class="label" id="scoreLabel1">You (X)</span>
+                <span class="value tabular-nums" id="winsCount" style="color: var(--accent-emerald);">0</span>
+              </div>
+              <div class="score-box">
+                <span class="label" id="scoreLabel2">CPU (O)</span>
+                <span class="value tabular-nums" id="lossesCount" style="color: var(--accent-pink);">0</span>
+              </div>
+              <div class="score-box">
+                <span class="label">Draws</span>
+                <span class="value tabular-nums" id="drawsCount" style="color: var(--accent-amber);">0</span>
+              </div>
+              <div class="score-box best-box">
+                <span class="label" id="scoreLabel4">Total Wins</span>
+                <span class="value tabular-nums" id="totalWins">0</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Mode Switcher Bar -->
+          <div class="ttt-mode-bar" role="tablist" aria-label="Game Mode Selection">
+            <button class="ttt-mode-btn active" id="modeAiBtn" role="tab" aria-selected="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg>
+              <span>Play vs CPU</span>
+            </button>
+            <button class="ttt-mode-btn" id="modePvpBtn" role="tab" aria-selected="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>2 Players (1 PC)</span>
+            </button>
+          </div>
+
+          <!-- Interactive 3x3 Stage Viewport -->
+          <div class="game-viewport" style="padding: 2rem 1rem;">
+            <div class="ttt-board" id="tttBoard" role="grid" aria-label="3 by 3 Tic Tac Toe Grid">
+              <!-- Rendered via js/games/tictactoe.js -->
+            </div>
+          </div>
+
+          <!-- Controls Toolbar -->
+          <div class="game-toolbar">
+            <div class="toolbar-group">
+              <button class="btn btn-secondary btn-sm" id="restartBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span>New Match</span>
+              </button>
+
+              <div id="aiDifficultyWrap" style="display: flex; align-items: center; gap: 0.5rem; margin-left: 0.5rem;">
+                <label for="difficultySelect" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">AI Level:</label>
+                <select id="difficultySelect" class="form-input" style="padding: 0.35rem 0.75rem; width: auto; font-size: 0.85rem;">
+                  <option value="easy">Easy (Casual)</option>
+                  <option value="medium">Medium (Tactical)</option>
+                  <option value="hard" selected>Hard (Unbeatable Minimax)</option>
+                </select>
+              </div>
+
+              <div id="pvpIndicatorWrap" style="display: none; align-items: center; gap: 0.5rem; margin-left: 0.5rem;">
+                <span class="badge badge-category" style="font-size: 0.82rem;">Pass &amp; Play on 1 PC</span>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <span id="turnStatus" style="font-size: 0.95rem; font-weight: 700; color: var(--accent-cyan);">Your Turn (X)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructions Guide -->
+        <article class="game-guide-box">
+          <h2 class="guide-heading">How to Play Tic Tac Toe</h2>
+          <ul class="guide-list">
+            <li>
+              <span><strong>Game Modes:</strong></span>
+              <ul style="margin-top: 0.3rem; padding-left: 1.25rem; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.3rem;">
+                <li>🤖 <strong>Play vs CPU:</strong> Face an intelligent AI with 3 distinct difficulty levels (Easy, Medium tactical, or Unbeatable Minimax).</li>
+                <li>👥 <strong>2 Players (1 Computer):</strong> Pass and play locally with a friend on the same device! Player 1 places <span style="color: var(--accent-cyan); font-weight: 800;">X</span> and Player 2 places <span style="color: var(--accent-purple); font-weight: 800;">O</span> in turn.</li>
+              </ul>
+            </li>
+            <li>
+              <span><strong>Objective:</strong> Be the first player to place three of your marks in a horizontal, vertical, or diagonal line.</span>
+            </li>
+            <li>
+              <span><strong>Minimax Intelligence:</strong> In Hard mode, the CPU calculates every possible future outcome and will never be defeated—can you force a tie?</span>
+            </li>
+            <li>
+              <span><strong>Persistence:</strong> Scores and total wins are automatically saved in your browser's LocalStorage.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Bottom Responsive Ad Placement -->
+        <div class="ad-slot-container ad-infeed" data-ad-slot="game-bottom">
+          <span class="ad-label">Advertisement Space Reserved</span>
+          <div class="ad-placeholder-content">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>Responsive Game Banner Placement (728×90 / 320×50)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="game-sidebar">
+        <!-- Sidebar Ad Slot -->
+        <div class="ad-slot-container ad-sidebar" data-ad-slot="game-sidebar">
+          <span class="ad-label">Advertisement Space Reserved</span>
+          <div class="ad-placeholder-content">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>Medium Rectangle (300×250)</span>
+          </div>
+        </div>
+
+        <div class="game-guide-box" style="margin-top: 1.5rem;">
+          <h3 class="guide-heading" style="font-size: 1.05rem;">More Popular Mini-Games</h3>
+          <ul class="footer-links" style="margin-top: 0.75rem;">
+            <li><a href="snake.html">🐍 Snake Retro</a></li>
+            <li><a href="2048.html">🔢 2048 Classic</a></li>
+            <li><a href="memory.html">🃏 Memory Match</a></li>
+            <li><a href="rock-paper-scissors.html">✊ Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+            <span class="brand-text">Play<span>MiniHub</span></span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Instant high-performance HTML5 mini-games playable directly in your browser. No downloads, zero accounts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Play Games</h4>
+          <ul class="footer-links">
+            <li><a href="snake.html">Snake Retro</a></li>
+            <li><a href="tictactoe.html">Tic Tac Toe AI</a></li>
+            <li><a href="2048.html">2048 Classic</a></li>
+            <li><a href="memory.html">Memory Match</a></li>
+            <li><a href="rock-paper-scissors.html">Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="../pages/about.html">About Us</a></li>
+            <li><a href="../pages/contact.html">Contact Support</a></li>
+            <li><a href="../pages/privacy.html">Privacy Policy</a></li>
+            <li><a href="../pages/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PlayMiniHub. Built with HTML5, CSS3 & Vanilla JavaScript. All rights reserved.</p>
+        <p><a href="../index.html">← Back to Hub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/games/tictactoe.js"></script>
+</body>
+</html>

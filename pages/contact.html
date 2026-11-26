@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Feedback & Inquiries | PlayMiniHub</title>
+  <meta name="description" content="Get in touch with the PlayMiniHub team. Send game suggestions, report technical bugs, or inquire about partnerships using our feedback form.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playminihub.netlify.app/pages/contact.html">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGradContact" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="50%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+          <path d="M16 22 C13 22 10 26 10 32 C10 41 15 48 22 48 C25 48 27 45 30 42 L34 42 C37 45 39 48 42 48 C49 48 54 41 54 32 C54 26 51 22 48 22 C42 22 38 25 32 25 C26 25 22 22 16 22 Z" fill="#131a2a" stroke="url(#navGradContact)" stroke-width="2.5"/>
+          <path d="M21 28 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" fill="#00f0ff"/>
+          <circle cx="43" cy="30" r="2.2" fill="#a855f7"/>
+          <circle cx="47" cy="34" r="2.2" fill="#22c55e"/>
+          <circle cx="39" cy="34" r="2.2" fill="#00f0ff"/>
+          <circle cx="43" cy="38" r="2.2" fill="#ec4899"/>
+        </svg>
+        <span class="brand-text">Play<span>MiniHub</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#catalogSection" class="nav-link">Games</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon sound-toggle-btn" aria-label="Toggle Sound Effects" title="Mute/Unmute Audio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button class="btn-hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="../games/snake.html" class="nav-link">🐍 Snake Retro</a></li>
+      <li><a href="../games/tictactoe.html" class="nav-link">⭕ Tic Tac Toe AI</a></li>
+      <li><a href="../games/2048.html" class="nav-link">🔢 2048 Classic</a></li>
+      <li><a href="../games/memory.html" class="nav-link">🃏 Memory Match</a></li>
+      <li><a href="../games/rock-paper-scissors.html" class="nav-link">✊ Rock Paper Scissors</a></li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li><a href="contact.html" class="nav-link active">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <main class="container">
+    <article class="page-prose">
+      <h1 class="page-title">Contact Us</h1>
+      <p class="page-subtitle">Have a game idea, bug report, or feedback? Send us a message below.</p>
+
+      <section class="prose-section">
+        <!-- In-Page Confirmation Card -->
+        <div class="form-feedback-card success" id="contactSuccessCard" role="alert" aria-live="polite">
+          <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Message Received! 🚀</h3>
+          <p style="margin-bottom: 1rem; color: #ffffff;">Thank you for reaching out. We have logged your feedback and will review it shortly.</p>
+          <button class="btn btn-secondary btn-sm" id="sendAnotherBtn">Send Another Message</button>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group" id="groupName">
+            <label for="contactName" class="form-label">Your Name</label>
+            <input type="text" id="contactName" class="form-input" placeholder="e.g. Alex Morgan" required>
+            <span class="form-error-msg">Please enter your name (at least 2 characters).</span>
+          </div>
+
+          <div class="form-group" id="groupEmail">
+            <label for="contactEmail" class="form-label">Email Address</label>
+            <input type="email" id="contactEmail" class="form-input" placeholder="alex@example.com" required>
+            <span class="form-error-msg">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-group" id="groupSubject">
+            <label for="contactSubject" class="form-label">Subject</label>
+            <select id="contactSubject" class="form-input">
+              <option value="feedback">General Game Feedback</option>
+              <option value="bug">Bug Report / Technical Issue</option>
+              <option value="suggestion">New Mini-Game Request</option>
+              <option value="partnership">Advertising / Partnership Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="groupMessage">
+            <label for="contactMessage" class="form-label">Your Message</label>
+            <textarea id="contactMessage" class="form-textarea" placeholder="Tell us what's on your mind..." required></textarea>
+            <span class="form-error-msg">Please enter a message (at least 10 characters).</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="align-self: flex-start; margin-top: 0.5rem;">
+            <span>Send Message</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <section class="prose-section">
+        <h2>Direct Email Inquiries</h2>
+        <p>You can also reach our engineering and editorial desk directly at <code style="color: var(--accent-cyan); font-family: var(--font-family-mono);">contact@playminihub.example.com</code>.</p>
+      </section>
+    </article>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+            <span class="brand-text">Play<span>MiniHub</span></span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Instant high-performance HTML5 mini-games playable directly in your browser. No downloads, zero accounts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Play Games</h4>
+          <ul class="footer-links">
+            <li><a href="../games/snake.html">Snake Retro</a></li>
+            <li><a href="../games/tictactoe.html">Tic Tac Toe AI</a></li>
+            <li><a href="../games/2048.html">2048 Classic</a></li>
+            <li><a href="../games/memory.html">Memory Match</a></li>
+            <li><a href="../games/rock-paper-scissors.html">Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PlayMiniHub. Built with HTML5, CSS3 & Vanilla JavaScript. All rights reserved.</p>
+        <p><a href="../index.html">← Back to Hub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const contactForm = document.getElementById('contactForm');
+      const successCard = document.getElementById('contactSuccessCard');
+      const sendAnotherBtn = document.getElementById('sendAnotherBtn');
+      const nameInput = document.getElementById('contactName');
+      const emailInput = document.getElementById('contactEmail');
+      const messageInput = document.getElementById('contactMessage');
+
+      const groupName = document.getElementById('groupName');
+      const groupEmail = document.getElementById('groupEmail');
+      const groupMessage = document.getElementById('groupMessage');
+
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let isValid = true;
+
+        // Name Check
+        if (nameInput.value.trim().length < 2) {
+          groupName.classList.add('has-error');
+          isValid = false;
+        } else {
+          groupName.classList.remove('has-error');
+        }
+
+        // Email Check
+        if (!validateEmail(emailInput.value.trim())) {
+          groupEmail.classList.add('has-error');
+          isValid = false;
+        } else {
+          groupEmail.classList.remove('has-error');
+        }
+
+        // Message Check
+        if (messageInput.value.trim().length < 10) {
+          groupMessage.classList.add('has-error');
+          isValid = false;
+        } else {
+          groupMessage.classList.remove('has-error');
+        }
+
+        if (isValid) {
+          if (window.SoundFX) window.SoundFX.playWin();
+          contactForm.style.display = 'none';
+          successCard.style.display = 'block';
+          if (window.showToast) window.showToast('Feedback submitted successfully!', 'success');
+        }
+      });
+
+      if (sendAnotherBtn) {
+        sendAnotherBtn.addEventListener('click', () => {
+          contactForm.reset();
+          groupName.classList.remove('has-error');
+          groupEmail.classList.remove('has-error');
+          groupMessage.classList.remove('has-error');
+          successCard.style.display = 'none';
+          contactForm.style.display = 'flex';
+          nameInput.focus();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

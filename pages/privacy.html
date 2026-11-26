@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — LocalStorage & Ad Disclosures | PlayMiniHub</title>
+  <meta name="description" content="Read the Privacy Policy for PlayMiniHub. Clear disclosures regarding browser LocalStorage usage, cookies, and future third-party ad network integration.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playminihub.netlify.app/pages/privacy.html">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGradPrivacy" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="50%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+          <path d="M16 22 C13 22 10 26 10 32 C10 41 15 48 22 48 C25 48 27 45 30 42 L34 42 C37 45 39 48 42 48 C49 48 54 41 54 32 C54 26 51 22 48 22 C42 22 38 25 32 25 C26 25 22 22 16 22 Z" fill="#131a2a" stroke="url(#navGradPrivacy)" stroke-width="2.5"/>
+          <path d="M21 28 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" fill="#00f0ff"/>
+          <circle cx="43" cy="30" r="2.2" fill="#a855f7"/>
+          <circle cx="47" cy="34" r="2.2" fill="#22c55e"/>
+          <circle cx="39" cy="34" r="2.2" fill="#00f0ff"/>
+          <circle cx="43" cy="38" r="2.2" fill="#ec4899"/>
+        </svg>
+        <span class="brand-text">Play<span>MiniHub</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#catalogSection" class="nav-link">Games</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon sound-toggle-btn" aria-label="Toggle Sound Effects" title="Mute/Unmute Audio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button class="btn-hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="../games/snake.html" class="nav-link">🐍 Snake Retro</a></li>
+      <li><a href="../games/tictactoe.html" class="nav-link">⭕ Tic Tac Toe AI</a></li>
+      <li><a href="../games/2048.html" class="nav-link">🔢 2048 Classic</a></li>
+      <li><a href="../games/memory.html" class="nav-link">🃏 Memory Match</a></li>
+      <li><a href="../games/rock-paper-scissors.html" class="nav-link">✊ Rock Paper Scissors</a></li>
+      <li><a href="about.html" class="nav-link">About Us</a></li>
+      <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <main class="container">
+    <article class="page-prose">
+      <h1 class="page-title">Privacy Policy</h1>
+      <p class="page-subtitle">Last updated: November 24, 2026. Transparency regarding your data and privacy.</p>
+
+      <section class="prose-section">
+        <h2>1. Overview & Privacy-First Commitment</h2>
+        <p>
+          PlayMiniHub ("we", "our", or "the platform") is committed to protecting your privacy. We believe in minimal data footprint: our games are built to run client-side in your web browser without requiring user accounts, personal profile creation, email sign-ups, or invasive identity tracking.
+        </p>
+      </section>
+
+      <section class="prose-section">
+        <h2>2. Browser LocalStorage Usage</h2>
+        <p>
+          PlayMiniHub utilizes the HTML5 Web Storage API (<code>localStorage</code>) strictly on your client device for functional gaming enhancements:
+        </p>
+        <ul>
+          <li><strong>High Score Persistence:</strong> Storing your personal best records in Snake, 2048, Memory Match, and Rock Paper Scissors streaks so they persist between visits.</li>
+          <li><strong>Sound Preferences:</strong> Saving whether you prefer procedural Web Audio sound effects muted or enabled.</li>
+          <li><strong>Game Stats:</strong> Recording aggregate session win counts in Tic Tac Toe against the AI.</li>
+        </ul>
+        <p>
+          <em>Note:</em> Data stored in <code>localStorage</code> stays exclusively on your local device. It is never transmitted to our servers and can be wiped at any time simply by clearing your browser's site data or cache.
+        </p>
+      </section>
+
+      <section class="prose-section">
+        <h2>3. Third-Party Advertising & Future Cookie Disclosure</h2>
+        <p>
+          To maintain free access for all players, PlayMiniHub may partner with third-party digital advertising networks (such as Google AdSense or certified ad partners) to display non-intrusive advertisements in pre-reserved layout slots.
+        </p>
+        <p>
+          When active, these advertising partners may place or recognize cookies and web beacons on your browser to collect non-personally identifiable information (such as your general geographic region, device type, and browsing behavior) for contextual ad serving and frequency capping.
+        </p>
+        <p>
+          You may opt out of personalized third-party advertising at any time by visiting <a href="https://optout.aboutads.info" target="_blank" rel="noopener" style="color: var(--accent-cyan); text-decoration: underline;">www.aboutads.info</a> or <a href="https://youronlinechoices.eu" target="_blank" rel="noopener" style="color: var(--accent-cyan); text-decoration: underline;">Your Online Choices</a>.
+        </p>
+      </section>
+
+      <section class="prose-section">
+        <h2>4. External Links</h2>
+        <p>
+          Our platform may contain links to external websites. We do not exercise control over external third-party sites and are not responsible for their content or privacy practices.
+        </p>
+      </section>
+
+      <section class="prose-section">
+        <h2>5. Updates to This Policy</h2>
+        <p>
+          We may periodically update this policy to reflect platform improvements or statutory compliance requirements. All revisions will be posted directly to this page with an updated date.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+            <span class="brand-text">Play<span>MiniHub</span></span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Instant high-performance HTML5 mini-games playable directly in your browser. No downloads, zero accounts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Play Games</h4>
+          <ul class="footer-links">
+            <li><a href="../games/snake.html">Snake Retro</a></li>
+            <li><a href="../games/tictactoe.html">Tic Tac Toe AI</a></li>
+            <li><a href="../games/2048.html">2048 Classic</a></li>
+            <li><a href="../games/memory.html">Memory Match</a></li>
+            <li><a href="../games/rock-paper-scissors.html">Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PlayMiniHub. Built with HTML5, CSS3 & Vanilla JavaScript. All rights reserved.</p>
+        <p><a href="../index.html">← Back to Hub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

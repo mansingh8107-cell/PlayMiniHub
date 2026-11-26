@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayMiniHub — Instant Free Browser Mini-Games</title>
+  <meta name="description" content="Play the best instant browser mini-games online for free on PlayMiniHub. Zero downloads, zero accounts. Play Snake, 2048, Tic Tac Toe AI, Memory Match, and Rock Paper Scissors!">
+  <meta name="keywords" content="mini games, browser games, free online games, snake game, 2048 game, tic tac toe ai, memory match, rock paper scissors, html5 games">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playminihub.netlify.app/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playminihub.netlify.app/">
+  <meta property="og:title" content="PlayMiniHub — Instant Free Browser Mini-Games">
+  <meta property="og:description" content="Instant browser mini-games with zero downloads. Enjoy Snake, Tic Tac Toe AI, 2048, Memory Match, and Rock Paper Scissors anywhere on desktop and mobile.">
+  <meta property="og:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PlayMiniHub — Instant Free Browser Mini-Games">
+  <meta name="twitter:description" content="Instant browser mini-games with zero downloads. Play retro classics and brain puzzles directly in your browser.">
+  <meta name="twitter:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PlayMiniHub",
+    "url": "https://playminihub.netlify.app/",
+    "description": "High-performance instant browser mini-games hub offering Snake, 2048, Tic Tac Toe AI, Memory Match, and Rock Paper Scissors.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://playminihub.netlify.app/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand-link" aria-label="PlayMiniHub Homepage">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="50%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+          <path d="M16 22 C13 22 10 26 10 32 C10 41 15 48 22 48 C25 48 27 45 30 42 L34 42 C37 45 39 48 42 48 C49 48 54 41 54 32 C54 26 51 22 48 22 C42 22 38 25 32 25 C26 25 22 22 16 22 Z" fill="#131a2a" stroke="url(#navGrad)" stroke-width="2.5"/>
+          <path d="M21 28 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" fill="#00f0ff"/>
+          <circle cx="43" cy="30" r="2.2" fill="#a855f7"/>
+          <circle cx="47" cy="34" r="2.2" fill="#22c55e"/>
+          <circle cx="39" cy="34" r="2.2" fill="#00f0ff"/>
+          <circle cx="43" cy="38" r="2.2" fill="#ec4899"/>
+        </svg>
+        <span class="brand-text">Play<span>MiniHub</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="#catalogSection" class="nav-link">Games</a></li>
+          <li><a href="pages/about.html" class="nav-link">About</a></li>
+          <li><a href="pages/contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <button class="btn-icon sound-toggle-btn" aria-label="Toggle Sound Effects" title="Mute/Unmute Audio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button class="btn-hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="#catalogSection" class="nav-link">All Games</a></li>
+      <li><a href="games/snake.html" class="nav-link">🐍 Snake Retro</a></li>
+      <li><a href="games/tictactoe.html" class="nav-link">⭕ Tic Tac Toe AI</a></li>
+      <li><a href="games/2048.html" class="nav-link">🔢 2048 Classic</a></li>
+      <li><a href="games/memory.html" class="nav-link">🃏 Memory Match</a></li>
+      <li><a href="games/rock-paper-scissors.html" class="nav-link">✊ Rock Paper Scissors</a></li>
+      <li><a href="pages/about.html" class="nav-link">About Us</a></li>
+      <li><a href="pages/contact.html" class="nav-link">Contact Us</a></li>
+      <li><a href="pages/privacy.html" class="nav-link">Privacy Policy</a></li>
+      <li><a href="pages/terms.html" class="nav-link">Terms of Service</a></li>
+    </ul>
+  </div>
+
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-glow-blob" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Instant Pure Web Gaming</span>
+        </div>
+        <h1 class="hero-title">Instant Browser Mini-Games <br><span class="gradient-text">Zero Downloads, Zero Sign-Up</span></h1>
+        <p class="hero-desc">Enjoy lightning-fast, ultra-responsive HTML5 mini-games built with pure vanilla technology. Track high scores locally and play anywhere, on any device.</p>
+        <div class="hero-cta-group">
+          <a href="#catalogSection" class="btn btn-primary btn-lg">
+            <span>Explore All Games</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+          <a href="games/snake.html" class="btn btn-secondary btn-lg">
+            <span>Play Snake Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Responsive Ad Container Slot -->
+    <div class="container">
+      <div class="ad-slot-container ad-leaderboard" data-ad-slot="top-leaderboard">
+        <span class="ad-label">Advertisement Space Reserved</span>
+        <div class="ad-placeholder-content">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></polyline><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span>Responsive Banner (728×90 / 320×50)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Games Section -->
+    <section class="container" aria-labelledby="featuredHeading">
+      <div class="section-header">
+        <h2 id="featuredHeading" class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          Featured Games
+        </h2>
+      </div>
+      <div class="games-grid" id="featuredGrid">
+        <!-- Injected dynamically via js/home.js -->
+      </div>
+    </section>
+
+    <!-- Catalog, Live Search & Category Filter Section -->
+    <section class="container" id="catalogSection" aria-labelledby="catalogHeading">
+      <div class="catalog-controls">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search games by title, category, or tags..." aria-label="Search games catalog">
+          <button id="searchClearBtn" class="search-clear-btn" aria-label="Clear Search Input">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-pills" role="tablist" aria-label="Filter games by category">
+          <button class="pill-btn active" data-category="all" role="tab" aria-selected="true">All Games</button>
+          <button class="pill-btn" data-category="arcade" role="tab" aria-selected="false">Arcade</button>
+          <button class="pill-btn" data-category="puzzle" role="tab" aria-selected="false">Puzzle</button>
+          <button class="pill-btn" data-category="strategy" role="tab" aria-selected="false">Strategy</button>
+          <button class="pill-btn" data-category="classic" role="tab" aria-selected="false">Classic</button>
+        </div>
+      </div>
+
+      <!-- In-Feed Ad Banner Slot -->
+      <div class="ad-slot-container ad-infeed" data-ad-slot="in-feed-banner">
+        <span class="ad-label">Advertisement Space Reserved</span>
+        <div class="ad-placeholder-content">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></polyline><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span>Catalog Native In-Feed Placement (728×90 / Responsive)</span>
+        </div>
+      </div>
+
+      <!-- Popular Section -->
+      <div class="section-header">
+        <h2 id="popularHeading" class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+          </svg>
+          Popular Picks
+        </h2>
+      </div>
+      <div class="games-grid" id="popularGrid">
+        <!-- Injected dynamically via js/home.js -->
+      </div>
+
+      <!-- All / Filtered Games Grid Section -->
+      <div class="section-header" style="margin-top: 2.5rem;">
+        <h2 id="catalogHeading" class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Full Game Collection
+        </h2>
+      </div>
+
+      <div class="games-grid" id="allGamesGrid">
+        <!-- Injected dynamically via js/home.js -->
+      </div>
+
+      <!-- Empty State for Search -->
+      <div class="empty-state" id="emptyState" role="region" aria-live="polite">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <line x1="8" y1="11" x2="14" y2="11"></line>
+        </svg>
+        <h3 class="empty-title">No games matched your search</h3>
+        <p class="empty-desc">Try checking for typos or searching for broader terms like "puzzle", "arcade", or "classic".</p>
+        <button id="resetFiltersBtn" class="btn btn-secondary">Reset Search & Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-link" aria-label="PlayMiniHub Home">
+            <span class="brand-text">Play<span>MiniHub</span></span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Instant high-performance HTML5 mini-games playable directly in your browser. No downloads, zero accounts, pure fun.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Play Games</h4>
+          <ul class="footer-links">
+            <li><a href="games/snake.html">Snake Retro</a></li>
+            <li><a href="games/tictactoe.html">Tic Tac Toe AI</a></li>
+            <li><a href="games/2048.html">2048 Classic</a></li>
+            <li><a href="games/memory.html">Memory Match</a></li>
+            <li><a href="games/rock-paper-scissors.html">Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="pages/about.html">About Us</a></li>
+            <li><a href="pages/contact.html">Contact Support</a></li>
+            <li><a href="pages/privacy.html">Privacy Policy</a></li>
+            <li><a href="pages/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Platform Features</h4>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">
+            • Zero external dependencies<br>
+            • Web Audio API SFX synthesis<br>
+            • Responsive desktop & mobile D-pads<br>
+            • LocalStorage high-score persistence
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PlayMiniHub. Built with HTML5, CSS3 & Vanilla JavaScript. All rights reserved.</p>
+        <p>Speed • Accessibility • Privacy First</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

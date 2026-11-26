@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Our Mission & Zero-Download Philosophy | PlayMiniHub</title>
+  <meta name="description" content="Discover the mission of PlayMiniHub: delivering instant, lightweight, pure vanilla HTML5 browser mini-games with zero downloads, zero tracking bloat, and maximum fun.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playminihub.netlify.app/pages/about.html">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGradAbout" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="50%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+          <path d="M16 22 C13 22 10 26 10 32 C10 41 15 48 22 48 C25 48 27 45 30 42 L34 42 C37 45 39 48 42 48 C49 48 54 41 54 32 C54 26 51 22 48 22 C42 22 38 25 32 25 C26 25 22 22 16 22 Z" fill="#131a2a" stroke="url(#navGradAbout)" stroke-width="2.5"/>
+          <path d="M21 28 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" fill="#00f0ff"/>
+          <circle cx="43" cy="30" r="2.2" fill="#a855f7"/>
+          <circle cx="47" cy="34" r="2.2" fill="#22c55e"/>
+          <circle cx="39" cy="34" r="2.2" fill="#00f0ff"/>
+          <circle cx="43" cy="38" r="2.2" fill="#ec4899"/>
+        </svg>
+        <span class="brand-text">Play<span>MiniHub</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#catalogSection" class="nav-link">Games</a></li>
+          <li><a href="about.html" class="nav-link active">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon sound-toggle-btn" aria-label="Toggle Sound Effects" title="Mute/Unmute Audio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button class="btn-hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="../games/snake.html" class="nav-link">🐍 Snake Retro</a></li>
+      <li><a href="../games/tictactoe.html" class="nav-link">⭕ Tic Tac Toe AI</a></li>
+      <li><a href="../games/2048.html" class="nav-link">🔢 2048 Classic</a></li>
+      <li><a href="../games/memory.html" class="nav-link">🃏 Memory Match</a></li>
+      <li><a href="../games/rock-paper-scissors.html" class="nav-link">✊ Rock Paper Scissors</a></li>
+      <li><a href="about.html" class="nav-link active">About Us</a></li>
+      <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <main class="container">
+    <article class="page-prose">
+      <h1 class="page-title">About PlayMiniHub</h1>
+      <p class="page-subtitle">Instant Browser Mini-Games — Zero Downloads, Zero Logins, Pure Gameplay.</p>
+
+      <section class="prose-section">
+        <h2>Our Mission & Core Philosophy</h2>
+        <p>
+          At <strong>PlayMiniHub</strong>, our goal is simple: revive the golden era of immediate, accessible browser gaming without the frustrating baggage of modern web bloat. We believe gaming should start in milliseconds, not after 100MB downloads, mandatory account registrations, or intrusive cookie walls.
+        </p>
+        <p>
+          Whether you have two minutes between tasks or thirty minutes during your lunch break, PlayMiniHub gives you instant access to timeless arcade, puzzle, strategy, and classic games designed to run smoothly on any browser, laptop, tablet, or phone.
+        </p>
+      </section>
+
+      <section class="prose-section">
+        <h2>Engineering Standards & Zero-Bloat Tech Stack</h2>
+        <p>
+          Unlike heavyweight gaming portals that bundle megabytes of JavaScript frameworks and heavy third-party assets, PlayMiniHub is engineered from the ground up using:
+        </p>
+        <ul>
+          <li><strong>Pure Semantic HTML5:</strong> Clean document structures, full accessibility landmarks, and search-engine optimized metadata.</li>
+          <li><strong>Custom CSS3 Design System:</strong> Dark neon obsidian styling with glassmorphism, hardware-accelerated 3D flips, and zero external CSS libraries.</li>
+          <li><strong>ES6+ Vanilla JavaScript:</strong> Ultra-fast runtime execution, modular game controllers, and zero framework overhead.</li>
+          <li><strong>Web Audio API Procedural Synthesizer:</strong> Dynamic retro sound effects synthesized in real time via browser audio oscillators—requiring zero external audio files.</li>
+          <li><strong>Client-Side LocalStorage:</strong> Personal high scores and mute preferences remain strictly on your device without server-side tracking.</li>
+        </ul>
+      </section>
+
+      <section class="prose-section">
+        <h2>Monetization & Transparency</h2>
+        <p>
+          PlayMiniHub is completely free to play. To support server infrastructure and continuous development of new games, we maintain unobtrusive, pre-allocated advertising slots. We promise never to employ deceptive fake ads, loud auto-playing video popups, or gameplay-disrupting overlays.
+        </p>
+        <p>
+          Have game ideas or feedback? We'd love to hear from you on our <a href="contact.html" style="color: var(--accent-cyan); text-decoration: underline;">Contact Page</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+            <span class="brand-text">Play<span>MiniHub</span></span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Instant high-performance HTML5 mini-games playable directly in your browser. No downloads, zero accounts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Play Games</h4>
+          <ul class="footer-links">
+            <li><a href="../games/snake.html">Snake Retro</a></li>
+            <li><a href="../games/tictactoe.html">Tic Tac Toe AI</a></li>
+            <li><a href="../games/2048.html">2048 Classic</a></li>
+            <li><a href="../games/memory.html">Memory Match</a></li>
+            <li><a href="../games/rock-paper-scissors.html">Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PlayMiniHub. Built with HTML5, CSS3 & Vanilla JavaScript. All rights reserved.</p>
+        <p><a href="../index.html">← Back to Hub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

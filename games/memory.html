@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Card Match — Free 3D Brain Concentration Game | PlayMiniHub</title>
+  <meta name="description" content="Sharpen your cognitive memory with Memory Card Match on PlayMiniHub. 3D flip card animations, 16-card and 24-card modes, move counters, live timer, and personal record tracking.">
+  <meta name="keywords" content="memory match game, card matching game, brain games online, concentration memory game, free 3d card flip game">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playminihub.netlify.app/games/memory.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="game">
+  <meta property="og:url" content="https://playminihub.netlify.app/games/memory.html">
+  <meta property="og:title" content="Memory Card Match — Free 3D Brain Concentration Game | PlayMiniHub">
+  <meta property="og:description" content="Flip cards, match pairs, and test your brain recall against the clock. Free instant play on desktop and mobile.">
+  <meta property="og:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Memory Card Match — Free 3D Brain Concentration Game">
+  <meta name="twitter:description" content="Play Memory Match free in your browser with smooth 3D flip animations and live timers.">
+  <meta name="twitter:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Memory Card Match",
+    "url": "https://playminihub.netlify.app/games/memory.html",
+    "description": "Engaging memory card matching game featuring smooth 3D CSS flips, configurable 16- and 24-card grid modes, move tracking, and time records.",
+    "genre": ["Puzzle", "Brain", "Casual"],
+    "gamePlatform": ["Web Browser", "Desktop", "Mobile"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "playMode": "SinglePlayer",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGradMemory" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="50%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+          <path d="M16 22 C13 22 10 26 10 32 C10 41 15 48 22 48 C25 48 27 45 30 42 L34 42 C37 45 39 48 42 48 C49 48 54 41 54 32 C54 26 51 22 48 22 C42 22 38 25 32 25 C26 25 22 22 16 22 Z" fill="#131a2a" stroke="url(#navGradMemory)" stroke-width="2.5"/>
+          <path d="M21 28 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" fill="#00f0ff"/>
+          <circle cx="43" cy="30" r="2.2" fill="#a855f7"/>
+          <circle cx="47" cy="34" r="2.2" fill="#22c55e"/>
+          <circle cx="39" cy="34" r="2.2" fill="#00f0ff"/>
+          <circle cx="43" cy="38" r="2.2" fill="#ec4899"/>
+        </svg>
+        <span class="brand-text">Play<span>MiniHub</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#catalogSection" class="nav-link active">Games</a></li>
+          <li><a href="../pages/about.html" class="nav-link">About</a></li>
+          <li><a href="../pages/contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon sound-toggle-btn" aria-label="Toggle Sound Effects" title="Mute/Unmute Audio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button class="btn-hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="snake.html" class="nav-link">🐍 Snake Retro</a></li>
+      <li><a href="tictactoe.html" class="nav-link">⭕ Tic Tac Toe AI</a></li>
+      <li><a href="2048.html" class="nav-link">🔢 2048 Classic</a></li>
+      <li><a href="memory.html" class="nav-link active">🃏 Memory Match</a></li>
+      <li><a href="rock-paper-scissors.html" class="nav-link">✊ Rock Paper Scissors</a></li>
+      <li><a href="../pages/about.html" class="nav-link">About Us</a></li>
+      <li><a href="../pages/contact.html" class="nav-link">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <main class="container">
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="separator">/</span>
+      <a href="../index.html#catalogSection">Puzzle</a>
+      <span class="separator">/</span>
+      <span class="current" aria-current="page">Memory Match</span>
+    </nav>
+
+    <div class="game-layout">
+      <!-- Main Column -->
+      <div class="game-main-panel">
+        <section class="game-stage" aria-label="Memory Card Console">
+          <header class="game-stage-header">
+            <div class="game-stage-title-wrap">
+              <h1 class="game-stage-title">Memory Match</h1>
+              <span class="badge badge-new">Puzzle</span>
+            </div>
+
+            <!-- Scoreboard & Timer -->
+            <div class="game-scoreboard">
+              <div class="score-box">
+                <span class="label">Moves</span>
+                <span class="value tabular-nums" id="movesCount">0</span>
+              </div>
+              <div class="score-box">
+                <span class="label">Time</span>
+                <span class="value tabular-nums" id="timerDisplay">00:00</span>
+              </div>
+              <div class="score-box best-box">
+                <span class="label">Best</span>
+                <span class="value tabular-nums" id="bestMoves">—</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- 3D Card Interactive Stage -->
+          <div class="game-viewport" style="padding: 1.5rem 1rem;">
+            <div class="memory-grid mode-16" id="memoryGrid" role="region" aria-label="Memory Card Matching Grid">
+              <!-- Rendered via js/games/memory.js -->
+            </div>
+
+            <!-- Victory Overlay -->
+            <div class="game-overlay" id="gameOverlay" role="dialog" aria-modal="true" aria-label="Victory Alert">
+              <h2 class="overlay-title win" id="overlayTitle">Spectacular Recall! 🎉</h2>
+              <p class="overlay-subtitle" id="overlayDesc">You matched all cards successfully!</p>
+              <div class="overlay-actions">
+                <button class="btn btn-primary" id="overlayRestartBtn">Play Again</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Toolbar -->
+          <div class="game-toolbar">
+            <div class="toolbar-group">
+              <button class="btn btn-secondary btn-sm" id="restartBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span>Re-Shuffle</span>
+              </button>
+
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-left: 0.5rem;">
+                <label for="memoryDifficulty" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Grid:</label>
+                <select id="memoryDifficulty" class="form-input" style="padding: 0.35rem 0.75rem; width: auto; font-size: 0.85rem;">
+                  <option value="16" selected>4×4 (16 Cards - 8 Pairs)</option>
+                  <option value="24">6×4 (24 Cards - 12 Pairs)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Tap or press Enter/Space on cards</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructions Guide -->
+        <article class="game-guide-box">
+          <h2 class="guide-heading">How to Play Memory Card Match</h2>
+          <ul class="guide-list">
+            <li>
+              <span><strong>Objective:</strong> Locate all matching pairs in the fewest moves and quickest time possible.</span>
+            </li>
+            <li>
+              <span><strong>Card Flipping:</strong> Click, tap, or navigate via keyboard to reveal a card. Uncover two cards consecutively to check if their symbols match.</span>
+            </li>
+            <li>
+              <span><strong>Matching:</strong> If both cards match, they illuminate in glowing emerald and remain open. If they differ, they flip back face-down after a brief glance.</span>
+            </li>
+            <li>
+              <span><strong>Grid Modes:</strong> Switch between standard 4×4 (16 cards) and extended 6×4 (24 cards) to push your short-term visual memory limits.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Bottom Game Ad Placement -->
+        <div class="ad-slot-container ad-infeed" data-ad-slot="game-bottom">
+          <span class="ad-label">Advertisement Space Reserved</span>
+          <div class="ad-placeholder-content">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>Responsive Game Banner Placement (728×90 / 320×50)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="game-sidebar">
+        <!-- Sidebar Ad Slot -->
+        <div class="ad-slot-container ad-sidebar" data-ad-slot="game-sidebar">
+          <span class="ad-label">Advertisement Space Reserved</span>
+          <div class="ad-placeholder-content">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>Medium Rectangle (300×250)</span>
+          </div>
+        </div>
+
+        <div class="game-guide-box" style="margin-top: 1.5rem;">
+          <h3 class="guide-heading" style="font-size: 1.05rem;">More Popular Mini-Games</h3>
+          <ul class="footer-links" style="margin-top: 0.75rem;">
+            <li><a href="snake.html">🐍 Snake Retro</a></li>
+            <li><a href="tictactoe.html">⭕ Tic Tac Toe AI</a></li>
+            <li><a href="2048.html">🔢 2048 Classic</a></li>
+            <li><a href="rock-paper-scissors.html">✊ Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+            <span class="brand-text">Play<span>MiniHub</span></span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Instant high-performance HTML5 mini-games playable directly in your browser. No downloads, zero accounts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Play Games</h4>
+          <ul class="footer-links">
+            <li><a href="snake.html">Snake Retro</a></li>
+            <li><a href="tictactoe.html">Tic Tac Toe AI</a></li>
+            <li><a href="2048.html">2048 Classic</a></li>
+            <li><a href="memory.html">Memory Match</a></li>
+            <li><a href="rock-paper-scissors.html">Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="../pages/about.html">About Us</a></li>
+            <li><a href="../pages/contact.html">Contact Support</a></li>
+            <li><a href="../pages/privacy.html">Privacy Policy</a></li>
+            <li><a href="../pages/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PlayMiniHub. Built with HTML5, CSS3 & Vanilla JavaScript. All rights reserved.</p>
+        <p><a href="../index.html">← Back to Hub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/games/memory.js"></script>
+</body>
+</html>

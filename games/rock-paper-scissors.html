@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors — Play Free Online Hand Showdown | PlayMiniHub</title>
+  <meta name="description" content="Play Rock Paper Scissors online for free on PlayMiniHub. Features animated CPU showdowns, live win/loss tallies, win streaks, match history, and keyboard shortcuts (R, P, S).">
+  <meta name="keywords" content="rock paper scissors online, play rps game, free rock paper scissors, classic hand game, win streak rps">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playminihub.netlify.app/games/rock-paper-scissors.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="game">
+  <meta property="og:url" content="https://playminihub.netlify.app/games/rock-paper-scissors.html">
+  <meta property="og:title" content="Rock Paper Scissors — Play Free Online Hand Showdown | PlayMiniHub">
+  <meta property="og:description" content="Challenge the CPU in fast-paced Rock Paper Scissors. Build monumental win streaks and track your battle history.">
+  <meta property="og:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rock Paper Scissors — Play Free Online Hand Showdown">
+  <meta name="twitter:description" content="Instant Rock Paper Scissors with animated reveals and streak tracking on PlayMiniHub.">
+  <meta name="twitter:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Rock Paper Scissors",
+    "url": "https://playminihub.netlify.app/games/rock-paper-scissors.html",
+    "description": "Fast-paced browser version of the timeless classic hand game featuring animated opponent choices, win streak multipliers, and match logs.",
+    "genre": ["Casual", "Classic", "Arcade"],
+    "gamePlatform": ["Web Browser", "Desktop", "Mobile"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "playMode": "SinglePlayer",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGradRPS" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="50%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+          <path d="M16 22 C13 22 10 26 10 32 C10 41 15 48 22 48 C25 48 27 45 30 42 L34 42 C37 45 39 48 42 48 C49 48 54 41 54 32 C54 26 51 22 48 22 C42 22 38 25 32 25 C26 25 22 22 16 22 Z" fill="#131a2a" stroke="url(#navGradRPS)" stroke-width="2.5"/>
+          <path d="M21 28 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" fill="#00f0ff"/>
+          <circle cx="43" cy="30" r="2.2" fill="#a855f7"/>
+          <circle cx="47" cy="34" r="2.2" fill="#22c55e"/>
+          <circle cx="39" cy="34" r="2.2" fill="#00f0ff"/>
+          <circle cx="43" cy="38" r="2.2" fill="#ec4899"/>
+        </svg>
+        <span class="brand-text">Play<span>MiniHub</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#catalogSection" class="nav-link active">Games</a></li>
+          <li><a href="../pages/about.html" class="nav-link">About</a></li>
+          <li><a href="../pages/contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon sound-toggle-btn" aria-label="Toggle Sound Effects" title="Mute/Unmute Audio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button class="btn-hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="snake.html" class="nav-link">🐍 Snake Retro</a></li>
+      <li><a href="tictactoe.html" class="nav-link">⭕ Tic Tac Toe AI</a></li>
+      <li><a href="2048.html" class="nav-link">🔢 2048 Classic</a></li>
+      <li><a href="memory.html" class="nav-link">🃏 Memory Match</a></li>
+      <li><a href="rock-paper-scissors.html" class="nav-link active">✊ Rock Paper Scissors</a></li>
+      <li><a href="../pages/about.html" class="nav-link">About Us</a></li>
+      <li><a href="../pages/contact.html" class="nav-link">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <main class="container">
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="separator">/</span>
+      <a href="../index.html#catalogSection">Classic</a>
+      <span class="separator">/</span>
+      <span class="current" aria-current="page">Rock Paper Scissors</span>
+    </nav>
+
+    <div class="game-layout">
+      <!-- Main Column -->
+      <div class="game-main-panel">
+        <section class="game-stage" aria-label="Rock Paper Scissors Arena">
+          <header class="game-stage-header">
+            <div class="game-stage-title-wrap">
+              <h1 class="game-stage-title">Rock Paper Scissors</h1>
+              <span class="badge badge-hot">Classic</span>
+            </div>
+
+            <!-- Scoreboard -->
+            <div class="game-scoreboard">
+              <div class="score-box">
+                <span class="label">Streak</span>
+                <span class="value tabular-nums" id="currentStreak" style="color: var(--accent-cyan);">0</span>
+              </div>
+              <div class="score-box best-box">
+                <span class="label">Best Streak</span>
+                <span class="value tabular-nums" id="bestStreak">0</span>
+              </div>
+              <div class="score-box">
+                <span class="label">W/L/D</span>
+                <span class="value tabular-nums" style="font-size: 0.95rem; line-height: 1.5;">
+                  <span id="winsCount" style="color: var(--accent-emerald);">0</span>/<span id="lossesCount" style="color: var(--accent-pink);">0</span>/<span id="drawsCount" style="color: var(--accent-amber);">0</span>
+                </span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Arena Stage Viewport -->
+          <div class="game-viewport">
+            <div class="rps-stage">
+              <!-- Duel Combatants -->
+              <div class="rps-duel-display">
+                <div class="duel-combatant" id="playerCombatant">
+                  <span class="name">You</span>
+                  <div class="duel-icon-circle" id="playerChoiceIcon">❔</div>
+                </div>
+
+                <div class="duel-vs">VS</div>
+
+                <div class="duel-combatant" id="cpuCombatant">
+                  <span class="name">CPU</span>
+                  <div class="duel-icon-circle" id="cpuChoiceIcon">❔</div>
+                </div>
+              </div>
+
+              <!-- Round Outcome Banner -->
+              <div class="rps-round-banner" id="roundBanner">
+                Pick your weapon to begin!
+              </div>
+
+              <!-- Choice Action Buttons -->
+              <div class="rps-choices" role="group" aria-label="Choose Your Move">
+                <button class="rps-btn" data-choice="rock" aria-label="Choose Rock">
+                  <span class="emoji" aria-hidden="true">✊</span>
+                  <span class="label">Rock</span>
+                  <span class="shortcut">Key: R</span>
+                </button>
+                <button class="rps-btn" data-choice="paper" aria-label="Choose Paper">
+                  <span class="emoji" aria-hidden="true">✋</span>
+                  <span class="label">Paper</span>
+                  <span class="shortcut">Key: P</span>
+                </button>
+                <button class="rps-btn" data-choice="scissors" aria-label="Choose Scissors">
+                  <span class="emoji" aria-hidden="true">✌️</span>
+                  <span class="label">Scissors</span>
+                  <span class="shortcut">Key: S</span>
+                </button>
+              </div>
+
+              <!-- Match History Log -->
+              <div style="width: 100%; margin-top: 0.5rem;">
+                <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 0.4rem;">Recent Rounds Log</span>
+                <div class="rps-history-list" id="rpsHistoryList" aria-live="polite">
+                  <div class="rps-history-item" style="color: var(--text-muted); justify-content: center;">
+                    No rounds played yet. Make your move!
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Toolbar -->
+          <div class="game-toolbar">
+            <div class="toolbar-group">
+              <button class="btn btn-secondary btn-sm" id="restartBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span>Reset Tally</span>
+              </button>
+            </div>
+
+            <div class="toolbar-group">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Shortcuts: Press <span class="kbd-badge">R</span>, <span class="kbd-badge">P</span>, or <span class="kbd-badge">S</span></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructions Guide -->
+        <article class="game-guide-box">
+          <h2 class="guide-heading">How to Play Rock Paper Scissors</h2>
+          <ul class="guide-list">
+            <li>
+              <span><strong>Classic Rules:</strong></span>
+              <ul style="margin-top: 0.3rem; padding-left: 1.25rem; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.3rem;">
+                <li>✊ <strong>Rock</strong> crushes ✌️ <strong>Scissors</strong>.</li>
+                <li>✋ <strong>Paper</strong> covers ✊ <strong>Rock</strong>.</li>
+                <li>✌️ <strong>Scissors</strong> cuts ✋ <strong>Paper</strong>.</li>
+                <li>Identical choices result in a tie (Draw).</li>
+              </ul>
+            </li>
+            <li>
+              <span><strong>Controls:</strong> Click any of the choice cards, or tap keyboard shortcuts <span class="kbd-badge">R</span> (Rock), <span class="kbd-badge">P</span> (Paper), or <span class="kbd-badge">S</span> (Scissors).</span>
+            </li>
+            <li>
+              <span><strong>Win Streaks:</strong> Every consecutive victory increases your active streak. If you lose, the streak resets back to zero. Your record highest streak is saved in LocalStorage!</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Bottom Game Ad Slot -->
+        <div class="ad-slot-container ad-infeed" data-ad-slot="game-bottom">
+          <span class="ad-label">Advertisement Space Reserved</span>
+          <div class="ad-placeholder-content">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>Responsive Game Banner Placement (728×90 / 320×50)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="game-sidebar">
+        <!-- Sidebar Ad Slot -->
+        <div class="ad-slot-container ad-sidebar" data-ad-slot="game-sidebar">
+          <span class="ad-label">Advertisement Space Reserved</span>
+          <div class="ad-placeholder-content">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>Medium Rectangle (300×250)</span>
+          </div>
+        </div>
+
+        <div class="game-guide-box" style="margin-top: 1.5rem;">
+          <h3 class="guide-heading" style="font-size: 1.05rem;">More Popular Mini-Games</h3>
+          <ul class="footer-links" style="margin-top: 0.75rem;">
+            <li><a href="snake.html">🐍 Snake Retro</a></li>
+            <li><a href="tictactoe.html">⭕ Tic Tac Toe AI</a></li>
+            <li><a href="2048.html">🔢 2048 Classic</a></li>
+            <li><a href="memory.html">🃏 Memory Match</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+            <span class="brand-text">Play<span>MiniHub</span></span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Instant high-performance HTML5 mini-games playable directly in your browser. No downloads, zero accounts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Play Games</h4>
+          <ul class="footer-links">
+            <li><a href="snake.html">Snake Retro</a></li>
+            <li><a href="tictactoe.html">Tic Tac Toe AI</a></li>
+            <li><a href="2048.html">2048 Classic</a></li>
+            <li><a href="memory.html">Memory Match</a></li>
+            <li><a href="rock-paper-scissors.html">Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="../pages/about.html">About Us</a></li>
+            <li><a href="../pages/contact.html">Contact Support</a></li>
+            <li><a href="../pages/privacy.html">Privacy Policy</a></li>
+            <li><a href="../pages/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PlayMiniHub. Built with HTML5, CSS3 & Vanilla JavaScript. All rights reserved.</p>
+        <p><a href="../index.html">← Back to Hub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/games/rps.js"></script>
+</body>
+</html>

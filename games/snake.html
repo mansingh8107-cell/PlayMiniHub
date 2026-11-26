@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Retro — Play Free Online Arcade Game | PlayMiniHub</title>
+  <meta name="description" content="Play Snake Retro free in your browser on PlayMiniHub. Fast-paced classic arcade snake game with smooth controls, mobile D-pad, sound effects, and high score saving.">
+  <meta name="keywords" content="snake game, play snake online, retro snake, classic snake arcade, free snake browser game, html5 snake">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://playminihub.netlify.app/games/snake.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="game">
+  <meta property="og:url" content="https://playminihub.netlify.app/games/snake.html">
+  <meta property="og:title" content="Snake Retro — Play Free Online Arcade Game | PlayMiniHub">
+  <meta property="og:description" content="Control the neon snake, eat glowing food, avoid the walls, and beat your personal record. Zero downloads required.">
+  <meta property="og:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Snake Retro — Play Free Online Arcade Game">
+  <meta name="twitter:description" content="Play classic Snake Retro in full neon glory. Instant, smooth, and mobile-ready.">
+  <meta name="twitter:image" content="https://playminihub.netlify.app/assets/favicon.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <!-- JSON-LD VideoGame Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Snake Retro",
+    "url": "https://playminihub.netlify.app/games/snake.html",
+    "description": "Retro classic arcade snake game rendered with smooth HTML5 canvas, responsive touch controls, and high-score saving.",
+    "genre": ["Arcade", "Action", "Retro"],
+    "gamePlatform": ["Web Browser", "Desktop", "Mobile"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "playMode": "SinglePlayer",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGradSnake" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff"/>
+              <stop offset="50%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+          <path d="M16 22 C13 22 10 26 10 32 C10 41 15 48 22 48 C25 48 27 45 30 42 L34 42 C37 45 39 48 42 48 C49 48 54 41 54 32 C54 26 51 22 48 22 C42 22 38 25 32 25 C26 25 22 22 16 22 Z" fill="#131a2a" stroke="url(#navGradSnake)" stroke-width="2.5"/>
+          <path d="M21 28 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4 z" fill="#00f0ff"/>
+          <circle cx="43" cy="30" r="2.2" fill="#a855f7"/>
+          <circle cx="47" cy="34" r="2.2" fill="#22c55e"/>
+          <circle cx="39" cy="34" r="2.2" fill="#00f0ff"/>
+          <circle cx="43" cy="38" r="2.2" fill="#ec4899"/>
+        </svg>
+        <span class="brand-text">Play<span>MiniHub</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../index.html#catalogSection" class="nav-link active">Games</a></li>
+          <li><a href="../pages/about.html" class="nav-link">About</a></li>
+          <li><a href="../pages/contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon sound-toggle-btn" aria-label="Toggle Sound Effects" title="Mute/Unmute Audio">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <button class="btn-hamburger" id="hamburgerBtn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <ul class="mobile-nav-links">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="snake.html" class="nav-link active">🐍 Snake Retro</a></li>
+      <li><a href="tictactoe.html" class="nav-link">⭕ Tic Tac Toe AI</a></li>
+      <li><a href="2048.html" class="nav-link">🔢 2048 Classic</a></li>
+      <li><a href="memory.html" class="nav-link">🃏 Memory Match</a></li>
+      <li><a href="rock-paper-scissors.html" class="nav-link">✊ Rock Paper Scissors</a></li>
+      <li><a href="../pages/about.html" class="nav-link">About Us</a></li>
+      <li><a href="../pages/contact.html" class="nav-link">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <main class="container">
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="separator">/</span>
+      <a href="../index.html#catalogSection">Arcade</a>
+      <span class="separator">/</span>
+      <span class="current" aria-current="page">Snake Retro</span>
+    </nav>
+
+    <div class="game-layout">
+      <!-- Main Game Column -->
+      <div class="game-main-panel">
+        <section class="game-stage" aria-label="Snake Game Console">
+          <header class="game-stage-header">
+            <div class="game-stage-title-wrap">
+              <h1 class="game-stage-title">Snake Retro</h1>
+              <span class="badge badge-hot">Arcade</span>
+            </div>
+
+            <!-- Scoreboard -->
+            <div class="game-scoreboard">
+              <div class="score-box">
+                <span class="label">Score</span>
+                <span class="value tabular-nums" id="currentScore">0</span>
+              </div>
+              <div class="score-box best-box">
+                <span class="label">Best</span>
+                <span class="value tabular-nums" id="bestScore">0</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Canvas Viewport -->
+          <div class="game-viewport snake-viewport">
+            <div class="snake-canvas-wrapper" id="snakeCanvasWrapper">
+              <canvas id="snakeCanvas" width="400" height="400" aria-label="Snake Interactive Game Grid"></canvas>
+            </div>
+
+            <!-- Game Over / Pause Overlay -->
+            <div class="game-overlay" id="gameOverlay" role="dialog" aria-modal="true" aria-label="Game Over Alert">
+              <h2 class="overlay-title gameover" id="overlayTitle">Game Over!</h2>
+              <p class="overlay-subtitle" id="overlayDesc">You crashed into the wall!</p>
+              <div class="overlay-actions">
+                <button class="btn btn-primary" id="overlayRestartBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                  <span>Play Again</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- In-Game Toolbar -->
+          <div class="game-toolbar">
+            <div class="toolbar-group">
+              <button class="btn btn-secondary btn-sm" id="restartBtn" title="Restart Game">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span>Restart</span>
+              </button>
+
+              <button class="btn btn-secondary btn-sm" id="pauseBtn" title="Pause or Resume Game">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                <span>Pause</span>
+              </button>
+
+              <button class="btn btn-secondary btn-sm" id="wallModeBtn" title="Toggle Wall Mode: Solid Boundaries or Pass-Through Wrap">
+                <span id="wallModeIcon">🧱</span>
+                <span id="wallModeText">Walls: Solid</span>
+              </button>
+            </div>
+
+            <div class="toolbar-group">
+              <span id="wallModeStatusBadge" class="badge badge-category" style="font-size: 0.78rem;">Solid Electric Walls</span>
+            </div>
+          </div>
+
+          <!-- Mobile Touch D-Pad -->
+          <div class="mobile-dpad-container active" aria-label="On-Screen Touch Directional Controls">
+            <div class="dpad">
+              <button class="dpad-btn dpad-up" id="dpadUp" aria-label="Move Up">▲</button>
+              <button class="dpad-btn dpad-left" id="dpadLeft" aria-label="Move Left">◀</button>
+              <div class="dpad-center"></div>
+              <button class="dpad-btn dpad-right" id="dpadRight" aria-label="Move Right">▶</button>
+              <button class="dpad-btn dpad-down" id="dpadDown" aria-label="Move Down">▼</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructions Guide -->
+        <article class="game-guide-box">
+          <h2 class="guide-heading">How to Play Snake Retro</h2>
+          <ul class="guide-list">
+            <li>
+              <span><strong>Controls:</strong> Use <span class="kbd-badge">Arrow Keys</span> or <span class="kbd-badge">W</span> <span class="kbd-badge">A</span> <span class="kbd-badge">S</span> <span class="kbd-badge">D</span> on desktop, swipe on mobile, or tap the on-screen D-pad.</span>
+            </li>
+            <li>
+              <span><strong>Pause:</strong> Press <span class="kbd-badge">Spacebar</span> or tap the Pause button anytime.</span>
+            </li>
+            <li>
+              <span><strong>Wall Modes (Toggle in Toolbar):</strong></span>
+              <ul style="margin-top: 0.3rem; padding-left: 1.25rem; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.3rem;">
+                <li>🧱 <strong>Solid Walls (Classic):</strong> The illuminated cyan border marks the danger wall boundary. Colliding with it ends the game.</li>
+                <li>🌀 <strong>Pass-Through (Wrap-Around):</strong> Passing through any wall border teleports the snake to the opposite side of the arena!</li>
+              </ul>
+            </li>
+            <li>
+              <span><strong>Objective & Survival:</strong> Devour glowing red food pellets to gain 10 points and increase your length. Avoid colliding with your own body. Speed accelerates smoothly as your score increases!</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Bottom Game Ad Placement -->
+        <div class="ad-slot-container ad-infeed" data-ad-slot="game-bottom">
+          <span class="ad-label">Advertisement Space Reserved</span>
+          <div class="ad-placeholder-content">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>Responsive Game Banner Placement (728×90 / 320×50)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="game-sidebar">
+        <!-- Sidebar Ad Slot -->
+        <div class="ad-slot-container ad-sidebar" data-ad-slot="game-sidebar">
+          <span class="ad-label">Advertisement Space Reserved</span>
+          <div class="ad-placeholder-content">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span>Medium Rectangle (300×250)</span>
+          </div>
+        </div>
+
+        <!-- Quick Game Recommender -->
+        <div class="game-guide-box" style="margin-top: 1.5rem;">
+          <h3 class="guide-heading" style="font-size: 1.05rem;">More Popular Mini-Games</h3>
+          <ul class="footer-links" style="margin-top: 0.75rem;">
+            <li><a href="2048.html">🔢 2048 Classic</a></li>
+            <li><a href="tictactoe.html">⭕ Tic Tac Toe AI</a></li>
+            <li><a href="memory.html">🃏 Memory Match</a></li>
+            <li><a href="rock-paper-scissors.html">✊ Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="../index.html" class="brand-link" aria-label="PlayMiniHub Home">
+            <span class="brand-text">Play<span>MiniHub</span></span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Instant high-performance HTML5 mini-games playable directly in your browser. No downloads, zero accounts.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Play Games</h4>
+          <ul class="footer-links">
+            <li><a href="snake.html">Snake Retro</a></li>
+            <li><a href="tictactoe.html">Tic Tac Toe AI</a></li>
+            <li><a href="2048.html">2048 Classic</a></li>
+            <li><a href="memory.html">Memory Match</a></li>
+            <li><a href="rock-paper-scissors.html">Rock Paper Scissors</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="../pages/about.html">About Us</a></li>
+            <li><a href="../pages/contact.html">Contact Support</a></li>
+            <li><a href="../pages/privacy.html">Privacy Policy</a></li>
+            <li><a href="../pages/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 PlayMiniHub. Built with HTML5, CSS3 & Vanilla JavaScript. All rights reserved.</p>
+        <p><a href="../index.html">← Back to Hub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/games/snake.js"></script>
+</body>
+</html>
