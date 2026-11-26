@@ -134,6 +134,10 @@
             <!-- Scoreboard -->
             <div class="game-scoreboard">
               <div class="score-box">
+                <span class="label">Level</span>
+                <span class="value tabular-nums" id="currentLevel" style="color: var(--accent-purple);">1</span>
+              </div>
+              <div class="score-box">
                 <span class="label">Score</span>
                 <span class="value tabular-nums" id="currentScore">0</span>
               </div>
@@ -143,6 +147,17 @@
               </div>
             </div>
           </header>
+
+          <!-- Snake Level Progress HUD -->
+          <div class="snake-level-bar-wrap" id="snakeLevelHud">
+            <div class="snake-level-info">
+              <span id="levelGoalText">Level 1: Collect 5 items to advance</span>
+              <span id="activePowerupText" style="display: none; font-weight: 700;"></span>
+            </div>
+            <div class="snake-progress-track">
+              <div class="snake-progress-fill" id="levelProgressFill" style="width: 0%;"></div>
+            </div>
+          </div>
 
           <!-- Canvas Viewport -->
           <div class="game-viewport snake-viewport">
@@ -186,6 +201,16 @@
                 <span id="wallModeIcon">🧱</span>
                 <span id="wallModeText">Walls: Solid</span>
               </button>
+
+              <button class="btn btn-secondary btn-sm fullscreen-toggle-btn" title="Toggle Fullscreen Mode (PC & Mobile)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Full Screen</span>
+              </button>
             </div>
 
             <div class="toolbar-group">
@@ -210,20 +235,26 @@
           <h2 class="guide-heading">How to Play Snake Retro</h2>
           <ul class="guide-list">
             <li>
-              <span><strong>Controls:</strong> Use <span class="kbd-badge">Arrow Keys</span> or <span class="kbd-badge">W</span> <span class="kbd-badge">A</span> <span class="kbd-badge">S</span> <span class="kbd-badge">D</span> on desktop, swipe on mobile, or tap the on-screen D-pad.</span>
+              <span><strong>Controls:</strong> Use <span class="kbd-badge">Arrow Keys</span> or <span class="kbd-badge">W</span> <span class="kbd-badge">A</span> <span class="kbd-badge">S</span> <span class="kbd-badge">D</span> on desktop, swipe on mobile, or tap the on-screen D-pad. Tap <span class="kbd-badge">Full Screen</span> for an immersive edge-to-edge view on both PC and phone!</span>
             </li>
             <li>
-              <span><strong>Pause:</strong> Press <span class="kbd-badge">Spacebar</span> or tap the Pause button anytime.</span>
+              <span><strong>Level Progression:</strong> Advance through levels by eating food! Each level increases the speed and unlocks valuable power-up collectibles.</span>
+            </li>
+            <li>
+              <span><strong>Collectible Power-Ups &amp; Items:</strong></span>
+              <ul style="margin-top: 0.3rem; padding-left: 1.25rem; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                <li>🍏 <strong>Neon Apple:</strong> +10 points &amp; advances level progress bar.</li>
+                <li>💎 <strong>Diamond Gem:</strong> Rare timed bonus worth +50 points!</li>
+                <li>🛡️ <strong>Shield Orb:</strong> Gives you an energy barrier that protects you from 1 collision!</li>
+                <li>⚡ <strong>Slow-Mo Freeze:</strong> Temporarily slows the snake down for 8 seconds to help make tight turns.</li>
+              </ul>
             </li>
             <li>
               <span><strong>Wall Modes (Toggle in Toolbar):</strong></span>
               <ul style="margin-top: 0.3rem; padding-left: 1.25rem; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.3rem;">
-                <li>🧱 <strong>Solid Walls (Classic):</strong> The illuminated cyan border marks the danger wall boundary. Colliding with it ends the game.</li>
+                <li>🧱 <strong>Solid Walls (Classic):</strong> The illuminated cyan border marks the danger perimeter. Colliding with it ends the game.</li>
                 <li>🌀 <strong>Pass-Through (Wrap-Around):</strong> Passing through any wall border teleports the snake to the opposite side of the arena!</li>
               </ul>
-            </li>
-            <li>
-              <span><strong>Objective & Survival:</strong> Devour glowing red food pellets to gain 10 points and increase your length. Avoid colliding with your own body. Speed accelerates smoothly as your score increases!</span>
             </li>
           </ul>
         </article>

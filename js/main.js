@@ -245,10 +245,90 @@ class SoundFXEngine {
   }
 }
 
+// ---------------------------------------------------------------------------
+// 5. Fullscreen Controller (HTML5 Fullscreen API + Mobile CSS Fallback)
+// ---------------------------------------------------------------------------
+function initFullscreenController() {
+  const fullscreenBtns = document.querySelectorAll('.fullscreen-toggle-btn');
+  if (!fullscreenBtns.length) return;
+
+  const updateButtonState = (btn, isFs) => {
+    btn.setAttribute('aria-pressed', String(isFs));
+    btn.setAttribute('title', isFs ? 'Exit Fullscreen' : 'Enter Fullscreen');
+    btn.innerHTML = isFs ? `
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20"></polyline>
+        <polyline points="20 10 14 10 14 4"></polyline>
+        <line x1="14" y1="10" x2="21" y2="3"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>
+      <span>Exit Full</span>
+    ` : `
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>
+      <span>Full Screen</span>
+    `;
+  };
+
+  fullscreenBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const stage = btn.closest('.game-stage') || document.querySelector('.game-stage');
+      if (!stage) return;
+
+      const isFs = stage.classList.contains('is-fullscreen') || !!document.fullscreenElement;
+
+      if (!isFs) {
+        // Enter Fullscreen
+        stage.classList.add('is-fullscreen');
+        document.body.classList.add('has-fullscreen-game');
+        updateButtonState(btn, true);
+
+        if (stage.requestFullscreen) {
+          stage.requestFullscreen().catch(() => {});
+        } else if (stage.webkitRequestFullscreen) {
+          stage.webkitRequestFullscreen();
+        }
+        if (window.SoundFX) window.SoundFX.playClick();
+      } else {
+        // Exit Fullscreen
+        stage.classList.remove('is-fullscreen');
+        document.body.classList.remove('has-fullscreen-game');
+        updateButtonState(btn, false);
+
+        if (document.exitFullscreen && document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen && document.webkitFullscreenElement) {
+          document.webkitExitFullscreen();
+        }
+        if (window.SoundFX) window.SoundFX.playClick();
+      }
+    });
+  });
+
+  // Listen for native escape key or OS fullscreen exit
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      const isNativeFs = !!document.fullscreenElement || !!document.webkitFullscreenElement;
+      if (!isNativeFs) {
+        document.querySelectorAll('.game-stage').forEach(stage => {
+          stage.classList.remove('is-fullscreen');
+        });
+        document.body.classList.remove('has-fullscreen-game');
+        fullscreenBtns.forEach(b => updateButtonState(b, false));
+      }
+    });
+  });
+}
+
 // Global Sound Instance
 const SoundFX = new SoundFXEngine();
 window.SoundFX = SoundFX;
 window.StorageUtil = StorageUtil;
+window.initFullscreenController = initFullscreenController;
 
 // ---------------------------------------------------------------------------
 // 3. UI Helpers: Toasts & Nav Setup
@@ -351,6 +431,9 @@ document.addEventListener('DOMContentLoaded', () => {
       link.classList.add('active');
     }
   });
+
+  // Initialize Fullscreen Toggle Buttons
+  initFullscreenController();
 
   // Remove any skeleton elements once initialized
   document.querySelectorAll('.initial-skeleton').forEach(el => {
